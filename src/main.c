@@ -80,6 +80,7 @@ void print_help() {
     puts("  --check-command <command>              Check a custom command. Use exit code other than 0 to prevent sleeping.");
     puts("  --media-url-regex: <regex>             Custom regex pattern for checking playerctl URLs.");
     puts("  --no-default-media-regex               Disables the built in pattern for detecting video URLs via playerctl.");
+    puts("  --default-media-url-regex              Shows the default URL regex pattern for detecting videos.");
     puts("  --stage: <seconds> <STAGE OPTION>...   Adds a sleep stage.");
     puts("  --wakeup: <seconds> <STAGE OPTION>...  Adds a wakeup stage.");
     puts("");
@@ -164,7 +165,7 @@ void parse_args(AppContext *ctx, int argc, char **argv) {
             }
 
             char *pat = argv[i + 1];
-            int res = regcomp(&ctx->playerctl_url_regex, pat, 0);
+            int res = regcomp(&ctx->playerctl_url_regex, pat, REG_EXTENDED);
             
             if(res != REG_NOERROR) {
                 char err_str[256] = {0};
@@ -185,6 +186,11 @@ void parse_args(AppContext *ctx, int argc, char **argv) {
         if(streq(arg, "--no-default-media-regex")) {
             ctx->no_default_playerctl_regex = true;
             continue;
+        }
+
+        if(streq(arg, "--default-media-url-regex")) {
+            puts(MEDIA_VIDEO_URL_PATTERN);
+            exit(0);
         }
 
         if(streq(arg, "--verbose")) {
