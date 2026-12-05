@@ -1,4 +1,4 @@
-OUT_NAME := sleeper
+OUT_NAME ?= sleeper
 VERSION := 1.1
 
 CC := gcc
@@ -15,13 +15,14 @@ build: dev
 	$(CC) $(SOURCES) $(CFLAGS) -o $(OUT_NAME)
 
 test:
-	@CFLAGS="-DRUN_TESTS" make
+	@CFLAGS="-DRUN_TESTS" OUT_NAME="$(OUT_NAME).test" make
 	@echo
-	@./$(OUT_NAME)
+	@./$(OUT_NAME).test
 
 clean:
 	rm -f $(FLAGS_TXT_FILE)
 	rm -f $(OUT_NAME)
+	rm -f $(OUT_NAME).test
 
 run: build
 	./$(OUT_NAME) --verbose
