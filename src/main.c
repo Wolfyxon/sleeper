@@ -70,6 +70,8 @@ int main(int argc, char **argv) {
 void print_help() {
     puts("Usage: sleeper [OPTION]...");
     puts("");
+    puts(ASCII_ART);
+    puts("");
     puts("Available options:");
     puts("  --help                                 Shows this help.");
     puts("  --version                              Shows the program version.");
@@ -109,7 +111,9 @@ void parse_args(AppContext *ctx, int argc, char **argv) {
         }
 
         if(streq(arg, "--version")) {
-            printf("sleeper v%s\n", PROGRAM_VERSION); // it's not a double, shut up clangd
+            printf("sleeper v%s\n\n", PROGRAM_VERSION); // it's not a double, shut up clangd
+            puts(ASCII_ART);
+            puts("");
             exit(0);
         }
 

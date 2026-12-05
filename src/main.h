@@ -15,6 +15,12 @@
 
 #define FRAME_TIME (1000 * 10)
 
+#define ASCII_ART ( \
+    "  /\\/\\___ Z z z ?\n" \
+    " |o.-    \\\n" \
+    " \\.._____/___-" \
+)
+
 int main(int argc, char **argv);
 void parse_args(AppContext *ctx, int argc, char **argv);
 void process_stage_args(SleepStage *stage, size_t *i, int argc, char **argv);
