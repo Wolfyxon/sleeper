@@ -1,5 +1,5 @@
 OUT_NAME ?= sleeper
-VERSION := 1.1
+VERSION := 1.2
 
 CC := gcc
 SOURCES := src/*.h src/*.c
