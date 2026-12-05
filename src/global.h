@@ -31,6 +31,7 @@ typedef struct {
 
     regex_t playerctl_url_regex;
     bool has_playerctl_url_regex;
+    bool no_default_playerctl_regex;
 
     X11Context x11;
     int tty_id;

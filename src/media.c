@@ -119,7 +119,7 @@ bool is_blocking_playerctl(AppContext *ctx, PlayerctlPlayer *player) {
         }
     }
     
-    if(is_video_url(url)) {
+    if(!ctx->no_default_playerctl_regex && is_video_url(url)) {
         g_free(url);
         return true;
     }
