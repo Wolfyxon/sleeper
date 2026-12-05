@@ -1,32 +1,5 @@
 #include "media.h"
 
-const char *VIDEO_PATTERNS[] = {
-    ".*.mp4", ".*.mov", ".*.webm",
-    ".*.mkv", ".*.mpv",".*.ogv",
-    ".*.avi", ".*.flv", ".*.vob",
-    
-    "https://.*/watch.*",
-
-    "https://.*youtube.com/.*",
-    "https://.*netflix.com/.*",
-    "https://.*hbomax.com/.*",
-    "https://.*primevideo.com/.*",
-    "https://.*hulu.com/.*",
-    "https://.*cda.pl/.*",
-    "https://.*twitch.tv/.*",
-    "https://.*kick.com/.*",
-    "https://.*crunchyroll.com/.*",
-    "https://.*odysee.com/.*",
-
-    "https://.*tiktok.com.*",
-    "https://.*instagram.com.*",
-    "https://.*x.com.*",
-    "https://.*twitter.com.*",
-    "https://.*mastodon.social.*",
-    "https://.*tumblr.com.*",
-    "https://.*bsky.app.*"
-};
-
 bool has_blocking_media_player(AppContext *ctx) {
     PlayerctlPlayer *pctl_player = get_blocking_playerctl(ctx);
 
@@ -39,21 +12,23 @@ bool has_blocking_media_player(AppContext *ctx) {
 }
 
 bool is_video_url(const char *url) {
-    for(size_t i = 0; i < (sizeof(VIDEO_PATTERNS) / sizeof(char*)); i++) {
-        const char *pat = VIDEO_PATTERNS[i];
-        
-        regex_t regex;
-        regcomp(&regex, pat, 0);
+    regex_t regex;
+    int err = regcomp(&regex, MEDIA_VIDEO_URL_PATTERN, REG_EXTENDED);
 
-        int res = regexec(&regex, url, 0, NULL, 0);
-        regfree(&regex);
+    if(err != REG_NOERROR) {
+        char err_str[256] = {0};
 
-        if(res == 0) {
-            return true;
-        }
+        regerror(err, &regex, err_str, sizeof(err_str));
+        err_str[sizeof(err_str) - 1] = '\0';
+
+        fprintf(stderr, "bug: media URL regex error %s\n", err_str);
+        exit(1);
     }
 
-    return false;
+    int res = regexec(&regex, url, 0, NULL, 0);
+    regfree(&regex);
+
+    return res == 0;
 }
 
 PlayerctlPlayer *get_blocking_playerctl(AppContext *ctx) {
