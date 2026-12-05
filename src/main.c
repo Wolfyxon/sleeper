@@ -78,8 +78,8 @@ void print_help() {
     puts("  --no-tty-check                         Do not check if switched to console mode or other graphical session.");
     puts("  --check-fullscreen                     Check for fullscreen apps.");
     puts("  --check-command <command>              Check a custom command. Use exit code other than 0 to prevent sleeping.");
-    puts("  --media-url-regex: <regex>             Custom regex pattern for checking playerctl URLs.");
-    puts("  --no-default-media-regex               Disables the built in pattern for detecting video URLs via playerctl.");
+    puts("  --media-url-regex <regex>              Custom regex pattern for checking playerctl URLs.");
+    puts("  --no-default-media-url-regex           Disables the built in pattern for detecting video URLs via playerctl.");
     puts("  --default-media-url-regex              Shows the default URL regex pattern for detecting videos.");
     puts("  --stage: <seconds> <STAGE OPTION>...   Adds a sleep stage.");
     puts("  --wakeup: <seconds> <STAGE OPTION>...  Adds a wakeup stage.");
@@ -183,7 +183,7 @@ void parse_args(AppContext *ctx, int argc, char **argv) {
             continue;
         }
 
-        if(streq(arg, "--no-default-media-regex")) {
+        if(streq(arg, "--no-default-media-url-regex")) {
             ctx->no_default_playerctl_regex = true;
             continue;
         }
