@@ -45,7 +45,7 @@ int main(int argc, char **argv) {
     }
 
     if(ctx.no_default_playerctl_regex && !ctx.has_playerctl_url_regex) {
-        fprintf(stderr, "warning: '--no-default-media-regex' used without '--media-url-regex'!\n");
+        fprintf(stderr, "warning: '--no-default-media-url-regex' used without '--media-url-regex'!\n");
     }
 
     qsort(ctx.sleep_stages, ctx.sleep_stages_len, sizeof(SleepStage), _sort_compare_stages);
