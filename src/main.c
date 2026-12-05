@@ -20,6 +20,8 @@ int main(int argc, char **argv) {
         return 1;
     }
 
+    is_video_url(""); // will crash if the default pattern is invalid
+
     parse_args(&ctx, argc, argv);
     init_tty(&ctx);
 
