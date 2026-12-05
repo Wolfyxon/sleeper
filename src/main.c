@@ -81,7 +81,7 @@ void print_help() {
     puts("  --no-screensaver-check                 Do not check for an active screensaver app");
     puts("  --no-tty-check                         Do not check if switched to console mode or other graphical session.");
     puts("  --check-fullscreen                     Check for fullscreen apps.");
-    puts("  --check-command <command>              Check a custom command. Use exit code other than 0 to prevent sleeping.");
+    puts("  --check-command <command>              Check a custom command. Use exit code to prevent sleeping 0. Other codes allow it.");
     puts("  --media-url-regex <regex>              Custom regex pattern for checking playerctl URLs.");
     puts("  --no-default-media-url-regex           Disables the built in pattern for detecting video URLs via playerctl.");
     puts("  --default-media-url-regex              Shows the default URL regex pattern for detecting videos.");
