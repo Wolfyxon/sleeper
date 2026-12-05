@@ -13,6 +13,10 @@
     ".*\\.mp4|" ".*\\.mov|" ".*\\.webm|" \
     ".*\\.mkv|" ".*\\.mpv|" ".*\\.ogv|" \
     ".*\\.avi|" ".*\\.flv|" ".*\\.vob|" \
+    ".*\\.mng|" ".*\\.qt|" ".*\\.wmv|" \
+    ".*\\mts|" ".*\\.m2ts|" ".*\\.ts|" \
+    ".*\\.3gp|" ".*\\.3g2|" ".*\\.mpg|" \
+    ".*\\.mpg|" ".*\\.mpeg|" ".*\\.mp2|" \
     \
     "https://.*/watch.*|" \
     \
@@ -27,13 +31,24 @@
     "https://.*crunchyroll\\.com/.*|" \
     "https://.*odysee\\.com/.*|" \
     \
+    "https://.*signal\\.org.*|" \
+    "https://.*telegram\\.org.*|" \
+    "https://.*whatsapp\\.com.*|" \
+    "https://.*messenger\\.com.*|" \
+    "https://.*discord\\.com.*|" \
+    "https://.*fluxer\\.com.*|" \
+    "https://.fluxer\\.app.*|" \
+    \
     "https://.*tiktok\\.com.*|" \
     "https://.*instagram\\.com.*|" \
+    "https://.*facebook\\.com.*|" \
     "https://.*x\\.com.*|" \
     "https://.*twitter\\.com.*|" \
     "https://.*mastodon\\.social.*|" \
     "https://.*tumblr\\.com.*|" \
     "https://.*bsky\\.app.*" \
+    "https://.*reddit\\.com.*" \
+    "https://.*threads\\.com.*" \
 )
 
 bool has_blocking_media_player(AppContext *ctx);
