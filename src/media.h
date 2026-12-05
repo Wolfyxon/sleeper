@@ -48,8 +48,8 @@
     "https://.*tumblr\\.com.*|" \
     "https://.*bsky\\.app.*|" \
     "https://.*reddit\\.com.*|" \
-    "https://.*threads\\.com.*|" \
-)
+    "https://.*threads\\.com.*" \
+) // IMPORTANT: Make sure to not add | at the last URL
 
 bool has_blocking_media_player(AppContext *ctx);
 bool is_video_url(const char *url);
