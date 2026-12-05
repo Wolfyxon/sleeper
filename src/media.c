@@ -89,12 +89,20 @@ bool is_blocking_playerctl(AppContext *ctx, PlayerctlPlayer *player) {
         int match_res = regexec(&ctx->playerctl_url_regex,  url, 0, NULL, 0);
 
         if(match_res == 0) {
+            if(ctx->verbose) {
+                printf("info: Found player via custom pattern: %s\n", url);
+            }
+
             g_free(url);
             return true;
         }
     }
     
     if(!ctx->no_default_playerctl_regex && is_video_url(url)) {
+        if(ctx->verbose) {
+            printf("info: Found player via builtin pattern: %s\n", url);
+        }
+
         g_free(url);
         return true;
     }
