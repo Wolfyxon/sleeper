@@ -1,14 +1,23 @@
 # sleeper
-Advanced activity timeout manager for X11, to dim your screen, lock your session or put your system to sleep.
+```
+  /\/\___ Z z z ?
+ |o.-    \
+ \.._____/___-
+```
+
+Advanced timeout manager for X11, to dim your screen, lock your session and put your system to sleep.
 
 ## Features
 - Infinite custom sleep targets instead of just dim and lock
-- Custom commands
+- Executing custom commands
 - Detecting video players
 - Detecting lockscreens
 - Detecting fullscreen windows (off by default)
+- Detecting anything via custom commands (exit code 0 blocks sleep, other codes allow it)
 - Ability to switch all features on and off
+- Verbose mode for easy debugging
 - Default out of the box configuration
+- Detailed and easy to understand `--help`
 
 ## Example configuration
 ```
