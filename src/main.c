@@ -44,6 +44,10 @@ int main(int argc, char **argv) {
         ctx.wakeup_stage.valid = true;
     }
 
+    if(ctx.no_default_playerctl_regex && !ctx.has_playerctl_url_regex) {
+        fprintf(stderr, "warning: '--no-default-media-regex' used without '--media-url-regex'!\n");
+    }
+
     qsort(ctx.sleep_stages, ctx.sleep_stages_len, sizeof(SleepStage), _sort_compare_stages);
     ctx.last_stage = &ctx.wakeup_stage;
 
