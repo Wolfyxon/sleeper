@@ -29,21 +29,23 @@ TEST(video_url) {
         "https://wolfyxon.github.io/wee"
     };
 
+    bool ok = true;
+
     for(size_t i = 0; i < sizeof(should) / sizeof(char*); i++) {
         if(!is_video_url(should[i])) {
             printf("Should be a video URL: %s\n", should[i]);
-            return false;
+            ok = false;
         }
     }
 
     for(size_t i = 0; i < sizeof(shouldnt) / sizeof(char*); i++) {
         if(is_video_url(shouldnt[i])) {
             printf("Shouldn't be a video URL: %s\n", shouldnt[i]);
-            return false;
+            ok = false;
         }
     }
 
-    return true;
+    return ok;
 }
 
 void run_tests() {
