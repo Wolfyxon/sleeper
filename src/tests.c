@@ -26,7 +26,11 @@ TEST(video_url) {
 
     const char *shouldnt[] = {
         "file://aaaa.mp3",
-        "https://wolfyxon.github.io/wee"
+        "https://wolfyxon.github.io/wee",
+        "hellomp4",
+        "moving",
+        "https://webm.example",
+        "https://youtubeecom/"
     };
 
     bool ok = true;
