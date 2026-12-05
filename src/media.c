@@ -4,7 +4,9 @@ const char *VIDEO_PATTERNS[] = {
     ".*.mp4", ".*.mov", ".*.webm",
     ".*.mkv", ".*.mpv",".*.ogv",
     ".*.avi", ".*.flv", ".*.vob",
+    
     "https://.*/watch.*",
+
     "https://.*youtube.com/.*",
     "https://.*netflix.com/.*",
     "https://.*hbomax.com/.*",
@@ -13,7 +15,16 @@ const char *VIDEO_PATTERNS[] = {
     "https://.*cda.pl/.*",
     "https://.*twitch.tv/.*",
     "https://.*kick.com/.*",
-    "https://.*crunchyroll.com/.*"
+    "https://.*crunchyroll.com/.*",
+    "https://.*odysee.com/.*",
+
+    "https://.*tiktok.com.*",
+    "https://.*instagram.com.*",
+    "https://.*x.com.*",
+    "https://.*twitter.com.*",
+    "https://.*mastodon.social.*",
+    "https://.*tumblr.com.*",
+    "https://.*bsky.app.*"
 };
 
 bool has_blocking_media_player(AppContext *ctx) {
