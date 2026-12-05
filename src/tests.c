@@ -38,7 +38,7 @@ TEST(video_url) {
 
     for(size_t i = 0; i < sizeof(shouldnt) / sizeof(char*); i++) {
         if(is_video_url(shouldnt[i])) {
-            printf("Shouldn't be a video URL: %s\n", should[i]);
+            printf("Shouldn't be a video URL: %s\n", shouldnt[i]);
             return false;
         }
     }
