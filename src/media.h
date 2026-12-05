@@ -46,9 +46,9 @@
     "https://.*twitter\\.com.*|" \
     "https://.*mastodon\\.social.*|" \
     "https://.*tumblr\\.com.*|" \
-    "https://.*bsky\\.app.*" \
-    "https://.*reddit\\.com.*" \
-    "https://.*threads\\.com.*" \
+    "https://.*bsky\\.app.*|" \
+    "https://.*reddit\\.com.*|" \
+    "https://.*threads\\.com.*|" \
 )
 
 bool has_blocking_media_player(AppContext *ctx);
