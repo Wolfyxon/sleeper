@@ -364,7 +364,7 @@ void interacted(AppContext *ctx) {
 
     if(ctx->last_stage != &ctx->wakeup_stage) {
         if(ctx->verbose) {
-            puts("Wakeup");
+            puts("info: Wakeup");
         }
 
         exec_stage(ctx, &ctx->wakeup_stage);
@@ -390,7 +390,7 @@ void add_sleep_stage(AppContext *ctx, SleepStage stage) {
     if(ctx->sleep_stages_len > MAX_SLEEP_STAGES) {
         fprintf(
             stderr, 
-            "error: Too many sleep stages. I know it's supposed to be infinite, but %d? Something is definitely wrong?\n", 
+            "error: Too many sleep stages. I know it's supposed to be infinite, but %d? Something is definitely wrong.\n", 
             MAX_SLEEP_STAGES
         );
         exit(1);
