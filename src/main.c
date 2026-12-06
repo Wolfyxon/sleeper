@@ -387,6 +387,15 @@ void exec_stage(AppContext *ctx, SleepStage *stage) {
 }
 
 void add_sleep_stage(AppContext *ctx, SleepStage stage) {
+    if(ctx->sleep_stages_len > MAX_SLEEP_STAGES) {
+        fprintf(
+            stderr, 
+            "error: Too many sleep stages. I know it's supposed to be infinite, but %d? Something is definitely wrong?\n", 
+            MAX_SLEEP_STAGES
+        );
+        exit(1);
+    }
+
     ctx->sleep_stages = realloc(ctx->sleep_stages, sizeof(SleepStage) * ++ctx->sleep_stages_len);
 
     if(ctx->sleep_stages == NULL) {

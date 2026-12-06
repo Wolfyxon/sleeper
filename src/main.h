@@ -14,6 +14,7 @@
 #endif
 
 #define FRAME_TIME (1000 * 10)
+#define MAX_SLEEP_STAGES 1024
 
 #define ASCII_ART ( \
     "  /\\/\\___ Z z z ?\n" \
